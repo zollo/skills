@@ -4,7 +4,7 @@ Azure DevOps stores tags in `System.Tags` as one string, separated by `; `. Ever
 
 ## Required tags
 
-Set all of these on every Artex work item.
+Set all of these on every Artex work item. The title carries none of the source, vulnclass, or finding ID, so `artex`, `type:`, and `artex-finding:` are the only place they appear outside the description.
 
 | Tag | Values | Source field |
 | --- | --- | --- |

@@ -5,20 +5,20 @@ The reader is another AI agent with no access to Artex and no memory of this con
 ## Title
 
 ```
-[Artex][<Severity>][<vulnclass>] <finding name> in <location> on <primary host> (AF-<id>)
+[<Severity>] <finding name> in <location> on <primary host>
 ```
 
 - `<Severity>`: `Critical`, `High`, `Medium`, or `Low`.
-- `<vulnclass>`: the Artex vulnclass as stored, for example `sqli`, `idor`, `ssrf`.
 - `<finding name>`: Artex `name`; fall back to a readable form of `vulnclass` when empty.
 - `<location>`: the endpoint, parameter, or component, for example `GET /api/search (q)`.
 - `<primary host>`: the first asset host. Add `+N` when there are more, for example `api.example.com +2`.
-- `(AF-<id>)`: the Artex finding ID, always last, so the title alone identifies the finding.
+
+The source, vulnclass, and finding ID stay out of the title and live in tags instead: `artex`, `type:<vulnclass>`, and `artex-finding:<id>` (see [TAGS.md](./TAGS.md)). Every work item carries all three.
 
 Keep it under 255 characters by shortening `<location>` first, then `<finding name>`. Example:
 
 ```
-[Artex][High][sqli] SQL injection in GET /api/search (q) on api.example.com (AF-1234)
+[High] SQL injection in GET /api/search (q) on api.example.com
 ```
 
 ## Field mapping
