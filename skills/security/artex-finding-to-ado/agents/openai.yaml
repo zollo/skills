@@ -1,0 +1,5 @@
+interface:
+  display_name: "Artex finding to ADO"
+  short_description: "File and retest Artex findings as Azure DevOps work items"
+policy:
+  allow_implicit_invocation: true

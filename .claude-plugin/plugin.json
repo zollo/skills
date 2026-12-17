@@ -1,0 +1,14 @@
+{
+  "name": "zollo-skills",
+  "version": "0.1.0",
+  "description": "Composable agent skills, starting with security workflows such as pushing Artex findings into Azure DevOps.",
+  "author": {
+    "name": "zollo",
+    "url": "https://github.com/zollo"
+  },
+  "repository": "https://github.com/zollo/skills",
+  "keywords": ["skills", "security", "azure-devops", "artex", "pentest"],
+  "skills": [
+    "./skills/security/artex-finding-to-ado"
+  ]
+}
