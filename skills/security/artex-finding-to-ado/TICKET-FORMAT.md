@@ -27,7 +27,7 @@ Keep it under 255 characters by shortening `<location>` first, then `<finding na
 | --- | --- |
 | `System.Title` | the title above |
 | `System.Description` | the description below, format `Markdown` |
-| `Microsoft.VSTS.TCM.ReproSteps` | the Reproduction section alone (Bug type) |
+| `Microsoft.VSTS.TCM.ReproSteps` | the Reproduction section alone (Bug type), format `Markdown` |
 | `Microsoft.VSTS.Common.Severity` | `1 - Critical`, `2 - High`, `3 - Medium`, `4 - Low` |
 | `Microsoft.VSTS.Common.Priority` | critical `1`, high `2`, medium `3`, low `4` |
 | `System.Tags` | per [TAGS.md](./TAGS.md) |

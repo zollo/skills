@@ -7,6 +7,7 @@ adding, removing or renaming a skill. Standard library only.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,8 +21,20 @@ def main() -> None:
         for p in sorted((ROOT / "skills").glob("*/*/SKILL.md"))
         if p.parent.parent.name not in NON_PROMOTED
     ]
+    wanted = {s.name for s in skills}
     for target in TARGETS:
         target.mkdir(parents=True, exist_ok=True)
+        # Prune links into this checkout for skills that were removed, renamed
+        # or moved to a non-promoted bucket. Links elsewhere are left alone.
+        for link in target.iterdir():
+            if not link.is_symlink() or link.name in wanted:
+                continue
+            dest = Path(os.readlink(link))
+            if not dest.is_absolute():
+                dest = link.parent / dest
+            if ROOT / "skills" in dest.resolve(strict=False).parents:
+                link.unlink()
+                print(f"pruned {link}")
         for skill in skills:
             link = target / skill.name
             if link.is_symlink():

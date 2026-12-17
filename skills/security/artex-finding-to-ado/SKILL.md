@@ -43,11 +43,11 @@ No result: go to step 5. One result: go to step 6. More than one: stop and tell 
 
 ## 5. Create the work item
 
-Compose the title, description, fields, and tags exactly as [TICKET-FORMAT.md](./TICKET-FORMAT.md) and [TAGS.md](./TAGS.md) define. Call `wit_work_item_write` action `create` with `fields` for `System.Title`, `System.Description` (format `Markdown`), `System.Tags`, `System.AreaPath`, and each mapped field `get_type` confirmed. For a `Bug`, also set `Microsoft.VSTS.TCM.ReproSteps` to the Reproduction section. Done when `wit_work_item` action `get` on the new ID shows every field and tag you set.
+Compose the title, description, fields, and tags exactly as [TICKET-FORMAT.md](./TICKET-FORMAT.md) and [TAGS.md](./TAGS.md) define. Call `wit_work_item_write` action `create` with `fields` for `System.Title`, `System.Description` (format `Markdown`), `System.Tags`, `System.AreaPath`, and each mapped field `get_type` confirmed. For a `Bug`, also set `Microsoft.VSTS.TCM.ReproSteps` to the Reproduction section, also with format `Markdown` (each field takes its own `format`; a field without one is stored as HTML). Done when `wit_work_item` action `get` on the new ID shows every field and tag you set.
 
 ## 6. Sync an existing work item
 
-Read it with `wit_work_item` action `get` and note `System.Rev`. Rebuild title, description, and tags from the current finding. Call `wit_work_item_write` action `update` with a `test` op on `/rev` first, then `replace` ops for the changed fields. Preserve tags outside the Artex taxonomy and any human-written content below the `<!-- artex:end -->` marker. When a field value changed (severity, verification, PoE, status), add a comment listing old and new values. Done when the item matches the finding and the update was accepted at the tested revision.
+Read it with `wit_work_item` action `get` and note `System.Rev`. Rebuild every field step 5 sets from the current finding, with the same mapping: title, description, tags, Severity, Priority, and ReproSteps where `get_type` confirmed them. Call `wit_work_item_write` action `update` with a `test` op on `/rev` first, then `replace` ops for the changed fields. For each Markdown field you replace (`System.Description`, `Microsoft.VSTS.TCM.ReproSteps`), add an op `{"op": "add", "path": "/multilineFieldsFormat/<field>", "value": "Markdown"}` so it stays Markdown. Preserve tags outside the Artex taxonomy and any human-written content below the `<!-- artex:end -->` marker. When a field value changed (severity, verification, PoE, status), add a comment listing old and new values. Done when the item matches the finding and the update was accepted at the tested revision.
 
 ## 7. Record a retest
 
